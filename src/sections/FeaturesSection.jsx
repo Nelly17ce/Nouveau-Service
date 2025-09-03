@@ -1,30 +1,61 @@
+import React from "react";
 import { motion } from "framer-motion";
-import { Camera, Flame, Gamepad2 } from "lucide-react"; // ✅ icônes modernes
+import { Users, ShoppingCart, Gift } from "lucide-react"; // Icônes modernes
 
-export default function FeaturesSection() {
-  const features = [
-    { icon: <Camera className="w-10 h-10 text-green-500" />, title: "Postes", desc: "Partage tes photos et vidéos." },
-    { icon: <Gamepad2 className="w-10 h-10 text-green-500" />, title: "Jeux", desc: "Découvre des mini-jeux exclusifs." },
-    { icon: <Flame className="w-10 h-10 text-green-500" />, title: "Challenges", desc: "Participe à des défis fun." },
-  ];
+// Liste des fonctionnalités avec icônes
+const features = [
+  {
+    title: "Mise en relation simplifiée",
+    description:
+      "Rencontrez des utilisateurs partageant vos centres d’intérêt, échangez des services ou produits, et bâtissez un réseau dynamique autour de vos besoins quotidiens.",
+    icon: <Users className="w-10 h-10 text-red" />,
+  },
+  {
+    title: "Achats intégrés et personnalisés",
+    description:
+      "Explorez une marketplace intuitive où chaque transaction est optimisée pour votre confort. Paiements sécurisés, recommandations intelligentes, et offres exclusives à portée de main.",
+    icon: <ShoppingCart className="w-10 h-10 text-red" />,
+  },
+  {
+    title: "Récompenses en points crypto-like",
+    description:
+      "Chaque action compte : que vous achetiez, recommandiez ou interagissiez, vous accumulez des points numériques convertibles en avantages, réductions ou même en actifs numériques.",
+    icon: <Gift className="w-10 h-10 text-red" />,
+  },
+];
 
+// Variants pour l'animation Framer Motion
+const cardVariants = {
+  hidden: { opacity: 0, y: 40 },
+  visible: (i) => ({
+    opacity: 1,
+    y: 0,
+    transition: { delay: i * 0.2, duration: 0.6, ease: "easeOut" },
+  }),
+};
+
+export default function Features() {
   return (
-    <section id="features" className="py-20 bg-white text-center">
-      <div className="max-w-6xl mx-auto px-6">
-        <h3 className="text-3xl font-bold mb-10">Nos Fonctionnalités</h3>
-        <div className="grid md:grid-cols-3 gap-10">
-          {features.map((feature, i) => (
+    <section className="py-16 bg-gray-50">
+      <div className="max-w-7xl mx-auto px-6">
+        <h2 className="text-3xl font-bold text-center mb-12">
+          Nos fonctionnalités
+        </h2>
+        <div className="grid md:grid-cols-3 gap-8">
+          {features.map((feature, index) => (
             <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: i * 0.2 }}
-              viewport={{ once: true }}
-              className="p-6 shadow-lg rounded-2xl hover:shadow-2xl transition"
+              key={index}
+              custom={index}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.3 }}
+              variants={cardVariants}
+              whileHover={{ scale: 1.05 }}
+              className="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition-shadow duration-300 cursor-pointer"
             >
-              <div className="flex justify-center mb-4">{feature.icon}</div>
-              <h4 className="text-xl font-semibold mb-2">{feature.title}</h4>
-              <p>{feature.desc}</p>
+              <div className="mb-4">{feature.icon}</div>
+              <h3 className="text-xl font-semibold mb-4">{feature.title}</h3>
+              <p className="text-gray-700">{feature.description}</p>
             </motion.div>
           ))}
         </div>

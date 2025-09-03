@@ -4,7 +4,7 @@ import { Music, MonitorPlay, Gamepad2 } from "lucide-react";
 export default function PartnersSection() {
   const partners = [
     { name: "Spotify", icon: <Music className="w-12 h-12 text-gray-400 group-hover:text-green-500 transition" /> },
-    { name: "Netflix", icon: <MonitorPlay className="w-12 h-12 text-gray-400 group-hover:text-red-500 transition" /> },
+    { name: "Netflix", icon: <MonitorPlay className="w-12 h-12 text-gray-400 group-hover:text-red transition" /> },
     { name: "Xbox", icon: <Gamepad2 className="w-12 h-12 text-gray-400 group-hover:text-green-600 transition" /> },
   ];
 
